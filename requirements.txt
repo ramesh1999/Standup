@@ -1,0 +1,36 @@
+# Core Dependencies
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+grpcio==1.59.0
+grpcio-tools==1.59.0
+protobuf==4.25.0
+
+# Database
+asyncpg==0.29.0
+alembic==1.12.1
+sqlalchemy[asyncio]==2.0.23
+aiosqlite==0.19.0
+
+# Redis & Queue
+redis==5.0.1
+celery==5.3.4
+
+# Audio Processing
+pydub==0.25.1
+librosa==0.10.1
+numpy==1.24.3
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-httpx==0.26.0
+testcontainers==3.7.1
+
+# Development
+black==23.11.0
+isort==5.12.0
+mypy==1.7.1
+
+# Configuration
+pydantic==2.5.0
+python-dotenv==1.0.0
