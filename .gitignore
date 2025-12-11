@@ -1,0 +1,29 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment & credentials
+.env
+.env.*
+*.env.local
+
+# Model weights & large assets
+models/
+data/
+outputs/
+reports/
+wandb/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
