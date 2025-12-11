@@ -1,0 +1,81 @@
+[tool.poetry]
+name = "audio-ml-music-separation"
+version = "0.1.0"
+description = "Real-time music source separation with Demucs and music preservation pipeline"
+authors = ["Development Team <dev@example.com>"]
+readme = "README.md"
+packages = [
+    { include = "ml", from = "src" },
+    { include = "utils", from = "src" },
+]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+torch = "^2.0.0"
+torchaudio = "^2.0.0"
+demucs = "^4.0.0"
+numpy = "^1.24.0"
+scipy = "^1.10.0"
+librosa = "^0.10.0"
+soundfile = "^0.12.1"
+pydantic = "^2.0.0"
+pydantic-settings = "^2.0.0"
+python-dotenv = "^1.0.0"
+structlog = "^24.1.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-asyncio = "^0.23.0"
+pytest-cov = "^4.1.0"
+mypy = "^1.8.0"
+ruff = "^0.1.0"
+black = "^24.1.0"
+pre-commit = "^3.6.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+follow_imports = "silent"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+select = [
+    "E",      # Pycodestyle errors
+    "W",      # Pycodestyle warnings
+    "F",      # Pyflakes
+    "I",      # isort
+    "C",      # flake8-comprehensions
+    "B",      # flake8-bugbear
+]
+ignore = [
+    "E501",   # line too long, handled by black
+    "W605",   # invalid escape sequence
+]
+
+[tool.ruff.isort]
+known-first-party = ["ml", "utils"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+asyncio_mode = "auto"
+addopts = "--strict-markers"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
