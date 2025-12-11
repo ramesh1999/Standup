@@ -1,0 +1,16 @@
+torch==2.0.1
+torchaudio==2.0.2
+speechbrain==0.5.15
+librosa==0.10.0
+numpy==1.24.3
+scipy==1.11.1
+psycopg2-binary==2.9.6
+sqlalchemy==2.0.19
+alembic==1.11.1
+pydantic==2.0.0
+python-dotenv==1.0.0
+pyyaml==6.0
+soundfile==0.12.1
+matplotlib==3.7.2
+pytest==7.4.0
+pytest-cov==4.1.0
